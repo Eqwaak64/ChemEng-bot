@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aplikasi chat asisten AI untuk teknik kimia"
+    />
+    <title>Asisten Teknik Kimia</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Aplikasi chat teknik kimia">
+        <aside class="context-panel" aria-label="Panel konteks">
+          <div class="brand-area">
+            <p class="eyebrow">Final Project AI</p>
+            <h1>Asisten Teknik Kimia</h1>
+            <p class="brand-copy">Konsultasi konsep, perhitungan, dan proses.</p>
+          </div>
+
+          <div class="info-list" aria-label="Status aplikasi">
+            <div class="info-row">
+              <span>Mode</span>
+              <strong>Pembelajaran</strong>
+            </div>
+            <div class="info-row">
+              <span>Bahasa</span>
+              <strong>Indonesia</strong>
+            </div>
+            <div class="info-row">
+              <span>Status</span>
+              <strong id="statusLabel">Siap</strong>
+            </div>
+          </div>
+
+          <div class="prompt-area">
+            <h2>Topik cepat</h2>
+            <button
+              type="button"
+              class="prompt-button"
+              data-prompt="Jelaskan konsep neraca massa pada sistem alir tunak."
+            >
+              Neraca massa
+            </button>
+            <button
+              type="button"
+              class="prompt-button"
+              data-prompt="Bantu saya memahami prinsip dasar perpindahan panas konduksi."
+            >
+              Perpindahan panas
+            </button>
+            <button
+              type="button"
+              class="prompt-button"
+              data-prompt="Jelaskan cara membaca diagram alir proses secara runtut."
+            >
+              Diagram proses
+            </button>
+          </div>
+        </aside>
+
+        <section class="chat-panel" aria-label="Ruang chat">
+          <header class="chat-header">
+            <div>
+              <p class="eyebrow">Ruang konsultasi</p>
+              <h2>Diskusi teknik kimia</h2>
+            </div>
+            <button id="clearButton" class="secondary-button" type="button">
+              Bersihkan
+            </button>
+          </header>
+
+          <div id="messages" class="message-list" aria-live="polite">
+            <article class="message assistant">
+              <div class="message-body">
+                <p>Halo, saya siap membantu menjelaskan materi teknik kimia.</p>
+              </div>
+            </article>
+          </div>
+
+          <form id="chatForm" class="composer">
+            <label class="sr-only" for="messageInput">Pesan</label>
+            <textarea
+              id="messageInput"
+              name="message"
+              rows="1"
+              maxlength="4000"
+              placeholder="Tulis pertanyaan teknik kimia"
+              autocomplete="off"
+              required
+            ></textarea>
+            <div class="composer-actions">
+              <p id="composerState">Siap menerima pertanyaan</p>
+              <button id="sendButton" class="primary-button" type="submit">
+                Kirim
+              </button>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
